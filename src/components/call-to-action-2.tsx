@@ -16,7 +16,15 @@ const inViewTransition = {
 }
 const viewport = { once: true, margin: "-80px" as const }
 
-export default function CallToActionTwo() {
+export default function CallToActionTwo({
+  heading = "Bring PatchUp into tomorrow's lesson",
+  body = "Pick a lesson, activity, or check-in, share the class code, and get everyone participating in seconds.",
+  cta = { label: "Book a demo", href: "/contact" },
+}: {
+  heading?: string
+  body?: string
+  cta?: { label: string; href: string }
+} = {}) {
   return (
     <section className="px-4 pb-12 md:px-6 md:pb-12 mt-6 lg:mt-24">
       <div className="mx-auto w-[90%] max-w-[1600px]">
@@ -58,19 +66,19 @@ export default function CallToActionTwo() {
               Ready in minutes
             </span> */}
             <h2 className="mt-4 text-[5vw] sm:text-2xl font-semibold tracking-tight text-balance text-slate-950 md:text-4xl">
-              Bring PatchUp into tomorrow's lesson
+              {heading}
             </h2>
             <p className="hidden md:block mt-4 max-w-sm text-base leading-7 font-normal text-balance text-black md:font-normal md:text-slate-700 ">
-              Pick a lesson, activity, or check-in, share the class code, and get everyone participating in seconds.
+              {body}
             </p>
             <div className="mt-3 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
               <Button
-                render={<Link to="/contact" />}
+                render={<Link to={cta.href} />}
                 nativeButton={false}
                 size="lg"
                 className="bg-primary h-8 rounded-lg px-3 text-sm text-primary-foreground hover:bg-primary/90 md:h-10 md:px-4 md:text-sm"
               >
-                <span>Book a demo</span>
+                <span>{cta.label}</span>
               </Button>
             </div>
           </AnimatedGroup>

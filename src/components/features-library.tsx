@@ -25,6 +25,7 @@ const themes = {
     env: "/env-sky.png",
     envClass: "",
     button: "bg-primary text-primary-foreground hover:bg-primary/90",
+    chip: "bg-white/80 text-sky-800 ring-sky-200",
   },
   peach: {
     panel: "from-orange-50 to-amber-100/70",
@@ -32,6 +33,7 @@ const themes = {
     env: "/env-peach.png",
     envClass: "",
     button: "bg-orange-500 text-white hover:bg-orange-600",
+    chip: "bg-white/80 text-orange-800 ring-orange-200",
   },
   mint: {
     panel: "from-green-50 to-green-100/70",
@@ -39,6 +41,7 @@ const themes = {
     env: "/env-mint.png",
     envClass: "opacity-80",
     button: "bg-green-700 text-white hover:bg-green-700",
+    chip: "bg-white/80 text-green-800 ring-green-200",
   },
 } as const
 
@@ -57,10 +60,13 @@ export default function FeaturesLibrary({
   ),
   body = "Lessons, activities, and check-ins that help students name what they feel, build empathy, and learn to manage big emotions, woven into your day, not added on top.",
   cta = "Get started free",
+  ctaHref = "https://patchup.ca/register",
+  features,
   video,
   videoClassName,
   aspectClassName = "aspect-[4.3/3]",
   pt = "pt-10",
+  media,
 }: {
   id?: string
   direction?: "default" | "reverse"
@@ -70,10 +76,14 @@ export default function FeaturesLibrary({
   heading?: ReactNode
   body?: string
   cta?: string
+  ctaHref?: string
+  features?: string[]
   video?: string
   videoClassName?: string
   aspectClassName?: string
   pt?: string
+  /** Custom visual in place of the default tablet + video mockup. */
+  media?: ReactNode
 }) {
   const reverse = direction === "reverse"
   const t = themes[theme]
@@ -118,7 +128,7 @@ export default function FeaturesLibrary({
         {/* Content panel */}
         <div
           className={cn(
-            "relative flex min-h-[90vh] items-center overflow-hidden rounded-[2.5rem] bg-gradient-to-b py-12 sm:py-16",
+            "relative flex min-h-[90vh] items-center overflow-hidden rounded-[2.5rem] bg-gradient-to-b pt-10 pb-24 sm:pt-12 sm:pb-36",
             t.panel
           )}
         >
@@ -178,6 +188,7 @@ export default function FeaturesLibrary({
                 reverse ? "lg:col-start-2" : "lg:col-start-1"
               )}
             >
+              {media ?? (
               <div className="rounded-[1.25rem] bg-neutral-900 p-1.5 shadow-2xl ring-1 shadow-black/10 ring-black/5 lg:rounded-[2rem] lg:p-3">
                 <div className={cn("relative overflow-hidden rounded-[0.85rem] bg-muted lg:rounded-[1.25rem]", aspectClassName)}>
                   {video ? (
@@ -199,6 +210,7 @@ export default function FeaturesLibrary({
                   )}
                 </div>
               </div>
+              )}
             </motion.div>
 
             {/* Body + CTA */}
@@ -218,8 +230,23 @@ export default function FeaturesLibrary({
               )}
             >
               <p className="text-lg text-muted-foreground lg:mt-5">{body}</p>
+              {features && (
+                <ul className="mt-6 hidden flex-wrap gap-2 sm:flex">
+                  {features.map((f) => (
+                    <li
+                      key={f}
+                      className={cn(
+                        "rounded-full px-3 py-1.5 text-sm font-medium ring-1",
+                        t.chip
+                      )}
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <Button
-                render={<a href="https://patchup.ca/register" />}
+                render={<a href={ctaHref} />}
                 nativeButton={false}
                 size="lg"
                 className={cn("mt-8", t.button)}

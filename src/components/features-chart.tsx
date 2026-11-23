@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import { motion, useInView } from "motion/react"
 import { RotateCcw, BarChart3 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -32,7 +32,15 @@ const inViewTransition = {
 }
 const viewport = { once: true, margin: "-80px" as const }
 
-export default function FeaturesChart() {
+export default function FeaturesChart({
+  badgeSuffix = "with Classroom+",
+  heading = "See how your classroom changes over time",
+  body,
+}: {
+  badgeSuffix?: string | null
+  heading?: ReactNode
+  body?: ReactNode
+} = {}) {
   const plotRef = useRef<HTMLDivElement>(null)
   const inView = useInView(plotRef, { once: true, margin: "-80px" })
   const [show, setShow] = useState<Record<SeriesKey, boolean>>({
@@ -69,10 +77,12 @@ export default function FeaturesChart() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EC6866] px-3 py-1 text-sm font-semibold text-white shadow-sm shadow-[#EC6866]/20">
                 <BarChart3 className="size-3.5" />
                 Insights
-                <span className="font-medium text-white">with Classroom+</span>
+                {badgeSuffix && (
+                  <span className="font-medium text-white">{badgeSuffix}</span>
+                )}
               </span>
               <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-                See how your classroom changes over time
+                {heading}
               </h2>
             </AnimatedGroup>
 
@@ -220,11 +230,16 @@ export default function FeaturesChart() {
               }}
               viewport={viewport}
             >
-              <p className="text-base text-muted-foreground lg:mt-4">
-                Small moments add up. As students build social emotional skills and learn simple tools they can use every day, PatchUp helps you see how your classroom is changing over time.              </p>
-              <p className="mt-3 text-base text-muted-foreground">
-                PatchUp turns regular check-ins into clear trends, showing when students are ready to learn, where support is needed, and which programs are making a difference.
-              </p>
+              {body ?? (
+                <>
+                  <p className="text-base text-muted-foreground lg:mt-4">
+                    Small moments add up. As students build social emotional skills and learn simple tools they can use every day, PatchUp helps you see how your classroom is changing over time.
+                  </p>
+                  <p className="mt-3 text-base text-muted-foreground">
+                    PatchUp turns regular check-ins into clear trends, showing when students are ready to learn, where support is needed, and which programs are making a difference.
+                  </p>
+                </>
+              )}
               {/* <a
                   href="#pricing"
                   className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-violet-700 transition-all hover:gap-2"
