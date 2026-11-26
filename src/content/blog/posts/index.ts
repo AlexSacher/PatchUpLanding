@@ -7,6 +7,7 @@ import type { BlogCategory, BlogPost } from "@/components/blog/types"
 // import transitionTime from "./three-ways-to-use-transition-time"
 // import teachingEmpathy from "./teaching-empathy-across-difference"
 import wildWest from "./wild-west-of-support-programming"
+import oneTimeSnapshots from "./problem-with-one-time-snapshots"
 
 export const posts: BlogPost[] = [
   // fiveMinuteCheckIns,
@@ -16,6 +17,7 @@ export const posts: BlogPost[] = [
   // transitionTime,
   // teachingEmpathy,
   wildWest,
+  oneTimeSnapshots,
 ].sort((a, b) => b.meta.date.localeCompare(a.meta.date))
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
