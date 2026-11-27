@@ -53,11 +53,7 @@ function Content() {
         results to be the same?
       </p>
       <p>
-        In a 2019 study using data from the Canadian Community Health Survey,
-        researchers at the University of Calgary identified significant
-        seasonal variation in depressive symptoms among young people aged 12
-        to 24.[1] A subsequent analysis identified seasonal patterns in most of
-        the depressive symptoms examined among youth.[2]
+        In a 2019 study using data from the Canadian Community Health Survey, researchers at the University of Calgary identified significant seasonal variation in depressive symptoms among young people aged 12 to 24, with symptoms generally more pronounced during the winter months.[1]
       </p>
       <p>
         Beyond seasonal fluctuations, recent events, both positive and
@@ -146,18 +142,7 @@ function Content() {
           https://pubmed.ncbi.nlm.nih.gov/31150944/
         </a>
       </p>
-      <p>
-        [2] Lukmanji et al. (2020). Seasonal variation in specific depressive
-        symptoms: A population based study. Journal of Affective Disorders.{" "}
-        <a
-          className={linkClass}
-          href="https://pubmed.ncbi.nlm.nih.gov/31630036/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          https://pubmed.ncbi.nlm.nih.gov/31630036/
-        </a>
-      </p>
+
     </>
   )
 }
